@@ -1,0 +1,64 @@
+# BukaPanel
+
+BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It is currently in pre-release alpha: features are still being added and the interface and installation flow may change between releases.
+
+## Install
+
+On a fresh, supported server, run:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/install.sh -o install.sh && sudo bash install.sh
+```
+
+Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64.
+
+The one-line install is interactive and asks for the admin email address. The installer creates the admin account and prints the panel URL, email address and a generated password once.
+
+Installer options:
+
+- `--email <address>`: admin account email address
+- `--admin-user <name>`: admin account name (default: `admin`)
+- `--hostname <name>`: public hostname for the panel (defaults to the server's hostname)
+- `--port <port>`: HTTPS port for the panel (default: `8443`)
+- `--channel <stable|alpha>`: release channel (default: `stable`)
+- `--version <version>`: install a specific version
+- `--yes`: continue without confirmation prompts (required for unattended installs when warnings are present)
+- `--help`: show the installer help and exit
+
+For an unattended install, for example:
+
+```sh
+sudo bash install.sh --email admin@example.com --hostname panel.example.com --yes
+```
+
+Use `--channel alpha` to install from the alpha channel.
+
+## Updating
+
+The panel checks for new releases and shows when an update is available. Review and apply it from the Updates page in the panel, or start the update from the command line:
+
+```sh
+sudo bukapanel update
+```
+
+To only check for an update without applying it:
+
+```sh
+sudo bukapanel update --check
+```
+
+## Reporting a bug
+
+Please report bugs through the [issue tracker](https://github.com/adinata-id/bukapanel-release/issues) using the bug report template.
+
+Before opening an issue, collect a diagnostics bundle:
+
+```sh
+sudo bukapanel doctor --bundle /tmp/bukapanel-bundle.tar.gz
+```
+
+Review the bundle before attaching it to the issue. Secrets in the bundle are redacted, but check that it contains no personal information you do not want to share.
+
+## Source code
+
+BukaPanel's source code is not public. BukaPanel is closed source, free to use, and requires no license key or activation.
