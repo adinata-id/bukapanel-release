@@ -12,7 +12,7 @@ curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/i
 
 Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64.
 
-The one-line install is interactive and asks for the admin email address. The installer creates the admin account and prints the panel URL, email address and a generated password once.
+The one-line install is interactive and asks for the admin email address. The installer installs nginx and PHP, creates the admin account and prints the panel URL, email address, a generated password and the installed web server and PHP versions once.
 
 Installer options:
 
@@ -22,6 +22,8 @@ Installer options:
 - `--port <port>`: HTTPS port for the panel (default: `8443`)
 - `--channel <stable|alpha>`: release channel (default: `stable`)
 - `--version <version>`: install a specific version
+- `--php <versions|none>`: PHP branches to install, as a comma-separated list (defaults to the recommended branch; `none` skips PHP)
+- `--force`: continue when a web server or PHP is already installed (ports 80 and 443 must still be free)
 - `--yes`: continue without confirmation prompts (required for unattended installs when warnings are present)
 - `--help`: show the installer help and exit
 
