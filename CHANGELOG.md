@@ -2,6 +2,21 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-alpha.3
+
+- Software catalog with database engines: MariaDB, MySQL and PostgreSQL, plus phpMyAdmin.
+- Databases for sites: create databases and users, set passwords and grants, and export and import SQL. For MariaDB and MySQL, phpMyAdmin opens with one click on its own port (8444 by default) and shows only that site's databases.
+- Backup targets on local disk or S3-compatible storage. Backup archives are versioned and can be encrypted with a passphrase.
+- Site backups by hand or on a schedule with retention, restore on the same server or on another one, and a final backup when a site is deleted. Backups without a site can be deleted from the Backups page.
+- Site import from a zip or tar.gz archive plus an SQL dump, including rewriting `wp-config.php` for WordPress.
+- Panel state backup and restore with `bukapanel state:backup` and `bukapanel state:restore`.
+- Installer: `--db` chooses the database engine, and a server with less than 1 GB of memory is offered a 1 GiB swap file (`--no-swap` skips it).
+- The two panel processes together used about 17 MB of memory at idle in the machine tests.
+
+## 0.1.0-alpha.2
+
+- Software page for nginx and PHP, sites of three types, custom nginx directives, logs, cron, SFTP, certificates, PHP status and updates, and `rebuild`.
+
 ## 0.1.0-alpha.1
 
 First public pre-release. This build lays the panel foundation:

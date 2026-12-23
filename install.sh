@@ -30,12 +30,14 @@ Options:
   --channel <stable|alpha>  Release channel (default: stable)
   --version <version>       Install a specific version
   --php <versions|none>     PHP versions to install, comma-separated (default: recommended)
+  --db <mariadb|mysql|postgresql|none>  Database engine to install (default: mariadb)
   --force                   Continue when a web server or PHP is already installed
   -h, --help                Show this help and exit
   --                        Pass all remaining arguments to bukapanel setup
 
 Any other arguments are passed to bukapanel setup, for example:
   --email admin@example.com --hostname panel.example.com --port 8443 --yes
+  --db postgresql
 
 Supported systems: Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04 (amd64, arm64).
 

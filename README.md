@@ -2,6 +2,14 @@
 
 BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It is currently in pre-release alpha: features are still being added and the interface and installation flow may change between releases.
 
+## Features
+
+- Sites: PHP, static and reverse proxy sites with certificates, SFTP access, cron jobs, logs and custom nginx directives.
+- Databases: MariaDB, MySQL and PostgreSQL, with users, SQL export and import.
+- phpMyAdmin: one-click sign-on for MariaDB and MySQL that shows only the databases of the chosen site.
+- Backups: manual and scheduled site backups to local disk or S3-compatible storage, with optional encryption.
+- Restore: bring a site back on the same server or on another one, import a site from an archive and an SQL dump, and restore the panel's own state.
+
 ## Install
 
 On a fresh, supported server, run:
@@ -12,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/i
 
 Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64.
 
-The one-line install is interactive and asks for the admin email address. The installer installs nginx and PHP, creates the admin account and prints the panel URL, email address, a generated password and the installed web server and PHP versions once.
+The one-line install is interactive and asks for the admin email address. The installer installs nginx, PHP and a database engine, creates the admin account and prints the panel URL, email address, a generated password and the installed web server, PHP and database versions once.
 
 Installer options:
 
@@ -23,6 +31,8 @@ Installer options:
 - `--channel <stable|alpha>`: release channel (default: `stable`)
 - `--version <version>`: install a specific version
 - `--php <versions|none>`: PHP branches to install, as a comma-separated list (defaults to the recommended branch; `none` skips PHP)
+- `--db <mariadb|mysql|postgresql|none>`: database engine to install (default: `mariadb`; `none` skips it)
+- `--no-swap`: do not create a swap file on a server with less than 1 GB of memory
 - `--force`: continue when a web server or PHP is already installed (ports 80 and 443 must still be free)
 - `--yes`: continue without confirmation prompts (required for unattended installs when warnings are present)
 - `--help`: show the installer help and exit
