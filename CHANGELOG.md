@@ -2,6 +2,17 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-alpha.5
+
+- Users and packages: admin pages to manage panel accounts and shared limit packages for sites, databases, cron jobs, backups and disk space. Creating a user shows its generated password once; users can create their own PHP and static sites within their package limits.
+- Soft disk usage: the helper measures each site's files as its own Linux user and adds database sizes, showing over-limit warnings on the dashboard and site pages plus a `Disk limit exceeded` notification for admins. Creating sites, databases, cron jobs and backups is refused over a limit, while deleting existing sites and backups still works.
+- Site collaborators and ownership transfer: an owner can add collaborators by exact email to manage a site without deleting it or changing access. Admins can move a site to another owner, removing the previous owner's keys and prompting for an SFTP password change when one is set.
+- PHP settings: users can change only the allow-listed PHP settings; admin-only values are preserved when a user edits a site.
+- Required two-factor authentication for everyone: an admin with confirmed two-factor can require every account to set it up, while the admin stays signed in and setup, logout and password change routes remain reachable.
+- Settings > Audit log page with events showing who, what, when, subject and IP, filters for actor, action and inclusive UTC dates, and newest-first pages.
+- Scoped dashboard, task and list views so non-admin users see only their own or assigned sites, backups, certificates, notifications and tasks.
+- Route-walking permission table test: every registered route is checked against the documented role permissions.
+
 ## 0.1.0-alpha.4
 
 - Firewall rules under Security. New rules revert after 60 seconds unless you confirm them, and rules that would block your own connection to the panel are refused.

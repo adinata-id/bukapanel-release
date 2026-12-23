@@ -10,6 +10,7 @@ BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It i
 - Backups: manual and scheduled site backups to local disk or S3-compatible storage, with optional encryption.
 - Restore: bring a site back on the same server or on another one, import a site from an archive and an SQL dump, and restore the panel's own state.
 - Security: firewall rules that revert unless you confirm them, and fail2ban for SSH and panel logins.
+- Users and packages: admin pages for user accounts and packages with limits for sites, databases, cron jobs, backups and disk space; users can create their own PHP and static sites, and admins can manage collaborators and move site ownership.
 - Mail and notifications: an SMTP relay for PHP `mail()` and for notifications in the panel and by email.
 - Software: nginx, PHP, database engines, Redis, Memcached, ImageMagick, Git, Composer and WP-CLI.
 
