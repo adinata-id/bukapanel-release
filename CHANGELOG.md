@@ -2,6 +2,16 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-alpha.4
+
+- Firewall rules under Security. New rules revert after 60 seconds unless you confirm them, and rules that would block your own connection to the panel are refused.
+- fail2ban jails for SSH and the panel login, with a list of banned addresses, unban and an allow-list.
+- Mail relay settings with a test message. PHP `mail()` and panel notifications are sent through the relay.
+- Notifications in the panel and by email, for example when a task fails.
+- Dashboard with CPU, memory, swap, disk and load, service states, pending panel, PHP and security updates, certificates close to expiry, last backups and recent tasks.
+- Automatic panel updates, off by default.
+- Software catalog: Redis, Memcached, fail2ban, ImageMagick, Git, Composer and WP-CLI.
+
 ## 0.1.0-alpha.3
 
 - Software catalog with database engines: MariaDB, MySQL and PostgreSQL, plus phpMyAdmin.
