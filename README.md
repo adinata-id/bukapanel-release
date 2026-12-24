@@ -5,6 +5,7 @@ BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It i
 ## Features
 
 - Sites: PHP, static and reverse proxy sites with certificates, SFTP access, cron jobs, logs and custom nginx directives.
+- File manager: a Files tab for each site to browse `htdocs` with folder sizes, edit text files with conflict checks, upload up to 500 MB in resumable chunks, download files and zipped folders, change permissions, and compress or extract zip and tar.gz archives.
 - Databases: MariaDB, MySQL and PostgreSQL, with users, SQL export and import.
 - phpMyAdmin: one-click sign-on for MariaDB and MySQL that shows only the databases of the chosen site.
 - Backups: manual and scheduled site backups to local disk or S3-compatible storage, with optional encryption.

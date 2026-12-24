@@ -2,6 +2,17 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-alpha.6
+
+- File manager: a Files tab for each site that browses `htdocs` with folder sizes and runs every operation as the site's Linux user.
+- Chunked uploads up to 500 MB with progress, resume after an interrupted connection and cancellation; streamed downloads for files and zip archives for folders.
+- File operations: new file and folder, rename, move, copy and delete, plus six permission modes.
+- Text editor with conflict checks for stale versions and CRLF line-ending preservation.
+- Zip and tar.gz archives with streaming compression, extraction confined to the target folder, rollback of partial extraction, and symlinks skipped with a task log message.
+- Long-running file operations run as tasks with audit events.
+- Fixed the alpha.5 Audit log page so malformed or backwards date filters show their validation messages on the From and To fields.
+- Fixed the alpha.5 disk limit notification so a small over-limit site shows its usage in bytes or KB instead of rounding down to 0 MB.
+
 ## 0.1.0-alpha.5
 
 - Users and packages: admin pages to manage panel accounts and shared limit packages for sites, databases, cron jobs, backups and disk space. Creating a user shows its generated password once; users can create their own PHP and static sites within their package limits.
@@ -12,6 +23,8 @@ BukaPanel is currently in pre-release alpha. Release notes for each version are 
 - Settings > Audit log page with events showing who, what, when, subject and IP, filters for actor, action and inclusive UTC dates, and newest-first pages.
 - Scoped dashboard, task and list views so non-admin users see only their own or assigned sites, backups, certificates, notifications and tasks.
 - Route-walking permission table test: every registered route is checked against the documented role permissions.
+- Verification run on a fresh Ubuntu 24.04 server: `bukapanel doctor` exited 0, and after ten idle minutes `bukapanel` used 17,690,624 bytes and `bukapanel-worker` 9,981,952 bytes (27,672,576 bytes, about 26.4 MiB combined).
+- Issues to fix before alpha.6: the Audit log page refuses malformed or backwards date filters on the server but does not show the field errors on the page; the disk limit notification reads "0 MB of a 0 MB limit" for a small over-limit site.
 
 ## 0.1.0-alpha.4
 
