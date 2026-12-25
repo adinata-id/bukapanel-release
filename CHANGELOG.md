@@ -2,6 +2,14 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-alpha.7
+
+- Docker Engine and the Compose plugin, installed from Docker's apt repository.
+- Docker stacks with Compose YAML and encrypted environment values; published ports bind to loopback by default with an option to publish on all interfaces.
+- Container start, stop, restart, remove and live logs, plus image, volume and network management and a previewed prune that removes only chosen anonymous volumes.
+- Public-port warnings on the Docker page, and Expose with a domain and certificate for containers.
+- `bukapanel rebuild` and `bukapanel doctor` cover Docker stacks.
+
 ## 0.1.0-alpha.6
 
 - File manager: a Files tab for each site that browses `htdocs` with folder sizes and runs every operation as the site's Linux user.
@@ -12,6 +20,8 @@ BukaPanel is currently in pre-release alpha. Release notes for each version are 
 - Long-running file operations run as tasks with audit events.
 - Fixed the alpha.5 Audit log page so malformed or backwards date filters show their validation messages on the From and To fields.
 - Fixed the alpha.5 disk limit notification so a small over-limit site shows its usage in bytes or KB instead of rounding down to 0 MB.
+- Verification run in a fresh Ubuntu 24.04 container limited to 1 GB of memory: the 500 MB upload resumed after an interrupted chunk at 209,715,200 bytes and the downloaded file matched the source SHA-256; `bukapanel` and `bukapanel-worker` together used at most 35,020,800 bytes sampled once per second during the upload, and after ten idle minutes used 19,795,968 and 12,890,112 bytes (32,686,080 bytes, about 31.2 MiB combined).
+- Issues to fix before alpha.7: none found in the file manager. The verification container could not create the offered 1 GiB swap file (`swapon` is not permitted in an unprivileged Incus container) and its base image had no OpenSSH server, so the installer skipped the baseline firewall; both are container limitations.
 
 ## 0.1.0-alpha.5
 

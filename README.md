@@ -14,6 +14,7 @@ BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It i
 - Users and packages: admin pages for user accounts and packages with limits for sites, databases, cron jobs, backups and disk space; users can create their own PHP and static sites, and admins can manage collaborators and move site ownership.
 - Mail and notifications: an SMTP relay for PHP `mail()` and for notifications in the panel and by email.
 - Software: nginx, PHP, database engines, Redis, Memcached, ImageMagick, Git, Composer and WP-CLI.
+- Docker: Docker Engine and Compose with stacks, encrypted environment values, loopback-only published ports by default, container lifecycle and logs, images, volumes, networks, previewed prune of chosen anonymous volumes, and Expose with a domain and certificate.
 
 ## Install
 
@@ -23,7 +24,7 @@ On a fresh, supported server, run:
 curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/install.sh -o install.sh && sudo bash install.sh
 ```
 
-Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64.
+Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64. Docker needs a server with more than 1 GB of memory; use a 2 GB server for Docker and stacks such as Umami.
 
 The one-line install is interactive and asks for the admin email address. The installer installs nginx, PHP and a database engine, creates the admin account and prints the panel URL, email address, a generated password and the installed web server, PHP and database versions once.
 
