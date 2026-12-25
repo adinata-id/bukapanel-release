@@ -21,8 +21,10 @@ BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It i
 On a fresh, supported server, run:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/install.sh -o install.sh && sudo bash install.sh
+curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/install.sh -o install.sh && sudo bash install.sh --channel alpha
 ```
+
+Until the first stable release the alpha channel is the one to install. Change `--channel alpha` to `stable` once a stable release is published.
 
 Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64. Docker needs a server with more than 1 GB of memory; use a 2 GB server for Docker and stacks such as Umami.
 
@@ -39,17 +41,15 @@ Installer options:
 - `--php <versions|none>`: PHP branches to install, as a comma-separated list (defaults to the recommended branch; `none` skips PHP)
 - `--db <mariadb|mysql|postgresql|none>`: database engine to install (default: `mariadb`; `none` skips it)
 - `--no-swap`: do not create a swap file on a server with less than 1 GB of memory
-- `--force`: continue when a web server or PHP is already installed (ports 80 and 443 must still be free)
+- `--force`: continue when a web server, PHP, a database server or another control panel is already installed (ports 80 and 443 must still be free)
 - `--yes`: continue without confirmation prompts (required for unattended installs when warnings are present)
 - `--help`: show the installer help and exit
 
 For an unattended install, for example:
 
 ```sh
-sudo bash install.sh --email admin@example.com --hostname panel.example.com --yes
+sudo bash install.sh --channel alpha --email admin@example.com --hostname panel.example.com --yes
 ```
-
-Use `--channel alpha` to install from the alpha channel.
 
 ## Updating
 

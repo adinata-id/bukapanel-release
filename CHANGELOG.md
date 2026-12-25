@@ -2,6 +2,24 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-alpha.8
+
+- Updates: the post-update health gate now checks only the database, helper and data directory, so site template changes wait for the re-render task instead of rolling back a release; site drift is only reported once the sites were rendered by the running release.
+- Updates: a rollback now checks that the old panel answers again and records `rollback_failed` when it does not.
+- Tasks: long backup, restore and import tasks may run for up to six hours, and queued tasks abandoned by a killed process are reaped instead of blocking every later update.
+- Restores: every dump in the archive is checked before any database change. PostgreSQL keeps the old database until the import succeeds; MariaDB and MySQL keep a safety copy. Limits are now 64 GiB and 2,000,000 entries per archive and 8 GiB per dump, with two-hour dump and import timeouts.
+- Restores: restoring as a new site beside the original now renames databases and users that already exist instead of refusing. Absolute symlinks that point inside the site are stored relative, and the restore dialog describes what it overwrites.
+- Site imports keep running when the browser tab is closed.
+- Security: per-site log directories are readable only by the site's own user, and phpMyAdmin logs moved to a root-only directory.
+- Software: uninstalling PostgreSQL, MySQL, MariaDB or ImageMagick removes the real server packages, not only the metapackage; an engine that still holds databases is refused, and PostgreSQL status, logs and service actions use the cluster unit.
+- PHP: per-version base settings now apply to every site of that version, with per-site overrides on top; nginx upload size and FastCGI timeout follow the site's settings.
+- PHP updates now require a rollback copy before apt runs and roll back a failed apt transaction; automatic updates skip versions without a rollback copy.
+- Certificates: expiry reminders cover every active certificate, and a Cloudflare certificate whose provider was deleted records the failure and notifies instead of expiring silently.
+- Docker: `Up` waits for services and fails when one exits; ports that are only exposed are no longer labelled Public.
+- Setup: the admin password is printed even when the database engine fails to install, the firewall warning points to Security, and preflight detects PHP CLI installs and other control panels.
+- UI: the site overview shows SSL expiry, the available PHP update and the last backup; failed tasks show a plain-language next step; saving or deleting a firewall rule reminds you to apply it.
+- CI: Docker machine tests run in their own privileged container so the main machine test keeps running under the systemd sandbox; `VMTEST_ONLY=docker` runs them alone.
+
 ## 0.1.0-alpha.7
 
 - Docker Engine and the Compose plugin, installed from Docker's apt repository.
@@ -9,6 +27,8 @@ BukaPanel is currently in pre-release alpha. Release notes for each version are 
 - Container start, stop, restart, remove and live logs, plus image, volume and network management and a previewed prune that removes only chosen anonymous volumes.
 - Public-port warnings on the Docker page, and Expose with a domain and certificate for containers.
 - `bukapanel rebuild` and `bukapanel doctor` cover Docker stacks.
+- Verification run in a fresh Ubuntu 24.04 container limited to 2 GB of memory: Docker Engine 29.10.2 and Compose v5.8.1 installed from Docker's apt repository with `/etc/docker/daemon.json` owned by root, mode 644, holding json-file log rotation; the `umami` stack ran Umami and PostgreSQL with loopback-only port 3000, and Expose with domain (using the sslip.io hostname `umami.185.210.144.172.sslip.io`) served HTTPS with a valid Let's Encrypt certificate while port 3000 stayed on 127.0.0.1 and refused outside connections; `bukapanel` was not in the docker group. `bukapanel rebuild` kept the stack files and container ID, and `bukapanel doctor` exited 0 with `Docker stacks: ok`; after ten idle minutes `bukapanel` used 16,613,376 bytes and `bukapanel-worker` 12,972,032 bytes (29,585,408 bytes, about 28.2 MiB combined).
+- Issues found in the alpha.7 run: the first stack `Up` started Umami before PostgreSQL finished its first initialization and Umami exited once; a second `Up` started both services cleanly. The verification image had no sshd, so setup skipped the baseline firewall and the panel reports it off. The site create task issued the certificate itself; no separate certificate task appeared.
 
 ## 0.1.0-alpha.6
 
