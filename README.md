@@ -15,6 +15,9 @@ BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. It i
 - Mail and notifications: an SMTP relay for PHP `mail()` and for notifications in the panel and by email.
 - Software: nginx, PHP, database engines, Redis, Memcached, ImageMagick, Git, Composer and WP-CLI.
 - Docker: Docker Engine and Compose with stacks, encrypted environment values, loopback-only published ports by default, container lifecycle and logs, images, volumes, networks, previewed prune of chosen anonymous volumes, and Expose with a domain and certificate.
+- WordPress: a WordPress tab on PHP sites with the WordPress preset, one-step install with the admin password shown once, inventory and scheduled refresh, one-click wp-admin login, core, plugin and theme updates with an automatic backup, plugins and themes management, maintenance/debug/auto-update/system-cron toggles, core checksum verification, and `doctor` drift reporting.
+
+WordPress needs WP-CLI and the PHP `mysql` extension for the site's branch. Install WP-CLI from Software as the `wpcli` item (`POST /software/installs` with `{"item":"wpcli","branch":""}` or `bukapanel software:install wpcli`); it installs the phar at `/usr/local/lib/bukapanel/tools/wp-cli.phar`. Software installs the PHP `mysql` extension with one click for the site's branch (`POST /software/php/{branch}/extensions` with `{"extension":"mysql"}`).
 
 ## Install
 

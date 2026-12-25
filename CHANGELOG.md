@@ -2,6 +2,16 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-beta.1
+
+- WordPress toolkit: one-step install on a PHP site with the WordPress preset, with the admin password shown once, plus inventory and scheduled refresh.
+- One-click wp-admin login through a single-use token that expires after one minute and is refused after use.
+- Core, plugin and theme updates through the panel with an automatic backup and maintenance mode; a failed update restores maintenance mode to its prior state.
+- Plugins and themes pages with install by slug, activate, deactivate, update and delete.
+- Maintenance mode, debug logging, auto-update and system cron toggles, core checksum verification, and `bukapanel doctor` drift reporting.
+- WordPress nginx preset rules for subdirectory installs and hidden files, with wp-login.php rate limiting and xmlrpc.php refusal.
+- PHP: the zip extension is installed with each PHP branch so WP-CLI can extract WordPress and extension archives.
+
 ## 0.1.0-alpha.8
 
 - Updates: the post-update health gate now checks only the database, helper and data directory, so site template changes wait for the re-render task instead of rolling back a release; site drift is only reported once the sites were rendered by the running release.
