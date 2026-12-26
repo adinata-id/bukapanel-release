@@ -1,0 +1,16 @@
+# BukaPanel documentation
+
+- [Installing BukaPanel](./install.md)
+- [Creating your first site](./first-site.md)
+- [SSL and Cloudflare](./ssl-cloudflare.md)
+- [Databases](./databases.md)
+- [Backups](./backups.md)
+- [Moving from FASTPANEL](./move-from-fastpanel.md)
+- [Users and packages](./users-and-packages.md)
+- [File manager](./files.md)
+- [Docker](./docker.md)
+- [WordPress](./wordpress.md)
+- [Updating the panel](./updating.md)
+- [Command line](./cli.md)
+- [Troubleshooting](./troubleshooting.md)
+- [Not in version 0.1](./not-in-v0.1.md)

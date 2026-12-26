@@ -4,6 +4,11 @@
 # Test hooks:
 #   OS_RELEASE_FILE      Overrides the OS release file (default /etc/os-release).
 #   INSTALL_ASSUME_ROOT=1 Skips the root-uid check.
+#   INSTALL_TEST_RESOLVE_ONLY=1  Skips package installation, prints the resolved
+#                          version and exits before downloading.
+#   INSTALL_TEST_EULA_FILE  Prints this EULA file and runs the acceptance check
+#                          before the root check, then exits.
+#   INSTALL_TEST_EULA_YES=1  Accepts the EULA in the test hook without prompting.
 #
 # Environment:
 #   BUKAPANEL_RELEASE_URL  Base URL for channel manifests
@@ -32,12 +37,15 @@ Options:
   --php <versions|none>     PHP versions to install, comma-separated (default: recommended)
   --db <mariadb|mysql|postgresql|none>  Database engine to install (default: mariadb)
   --force                   Continue when a web server or PHP is already installed
+  --yes                     Accept the license terms and continue without prompts (passed to setup)
   -h, --help                Show this help and exit
   --                        Pass all remaining arguments to bukapanel setup
 
 Any other arguments are passed to bukapanel setup, for example:
   --email admin@example.com --hostname panel.example.com --port 8443 --yes
   --db postgresql
+
+The installer prints EULA.txt from the verified release and asks you to accept it; --yes accepts the terms for unattended installs.
 
 Supported systems: Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04 (amd64, arm64).
 
@@ -51,12 +59,46 @@ is_valid_version() {
 	[[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]
 }
 
+show_eula() {
+	local path="$1"
+	if [ ! -f "$path" ] || [ ! -s "$path" ]; then
+		die "release archive is missing EULA.txt"
+	fi
+	echo "BukaPanel license terms:"
+	cat "$path"
+}
+
+accept_eula() {
+	local accepted="$1"
+	if [ "$accepted" = "1" ]; then
+		return 0
+	fi
+	if [ ! -t 0 ]; then
+		die "the license terms must be accepted; run non-interactively with --yes"
+	fi
+	printf 'Do you accept the license terms? [y/N] '
+	local answer=""
+	IFS= read -r answer || answer=""
+	answer="${answer,,}"
+	case "$answer" in
+	y | yes) return 0 ;;
+	*)
+		die "the license terms must be accepted to install BukaPanel"
+		;;
+	esac
+}
+
 write_public_keys() {
 	local dir="$1"
 	mkdir -p "$dir"
 	cat > $dir/release-1.pub.pem <<'BUKAPANEL_PUBLIC_KEY'
 -----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAYO9V+zSO8YrZlP4txqwuuBAwQIQv3dDFRF4hnCAw7Yg=
+-----END PUBLIC KEY-----
+BUKAPANEL_PUBLIC_KEY
+	cat > $dir/release-2.pub.pem <<'BUKAPANEL_PUBLIC_KEY'
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAhcxPm/BGDrRnXbBD79zy4UjA+AimyrEvzIcuhBj56tA=
 -----END PUBLIC KEY-----
 BUKAPANEL_PUBLIC_KEY
 	:
@@ -72,10 +114,16 @@ main() {
 	local channel="stable"
 	local requested_version=""
 	local version_set=0
+	local accept_yes=0
 	local setup_args=()
 
 	while [ "$#" -gt 0 ]; do
 		case "$1" in
+		--yes)
+			accept_yes=1
+			setup_args+=("--yes")
+			shift
+			;;
 		-h | --help)
 			usage
 			exit 0
@@ -127,6 +175,12 @@ main() {
 
 	if [ "$version_set" -eq 1 ] && ! is_valid_version "$requested_version"; then
 		die_usage "invalid version: $requested_version"
+	fi
+
+	if [ -n "${INSTALL_TEST_EULA_FILE:-}" ]; then
+		show_eula "$INSTALL_TEST_EULA_FILE"
+		accept_eula "${INSTALL_TEST_EULA_YES:-0}"
+		exit 0
 	fi
 
 	if [ "${INSTALL_ASSUME_ROOT:-}" != "1" ] && [ "$(id -u)" -ne 0 ]; then
@@ -181,12 +235,14 @@ main() {
 		die "BukaPanel is already installed. Run \`bukapanel update\` instead."
 	fi
 
-	if ! apt-get install -y ca-certificates curl openssl tar; then
-		if ! apt-get update; then
-			die "apt-get update failed"
-		fi
+	if [ "${INSTALL_TEST_RESOLVE_ONLY:-}" != "1" ]; then
 		if ! apt-get install -y ca-certificates curl openssl tar; then
-			die "failed to install dependencies"
+			if ! apt-get update; then
+				die "apt-get update failed"
+			fi
+			if ! apt-get install -y ca-certificates curl openssl tar; then
+				die "failed to install dependencies"
+			fi
 		fi
 	fi
 
@@ -199,11 +255,21 @@ main() {
 
 	local version="$requested_version"
 	if [ -z "$version" ]; then
-		curl -fsSL "${release_url%/}/channels/${channel}.json" -o "$tmp/channel.json"
+		if ! curl -fsSL "${release_url%/}/channels/${channel}.json" -o "$tmp/channel.json"; then
+			if [ "$channel" = "stable" ]; then
+				die "No release is available on the stable channel yet. Use --channel alpha to install a pre-release."
+			fi
+			die "Could not fetch the alpha channel manifest."
+		fi
 		version="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$tmp/channel.json" | head -n 1)"
 		if ! is_valid_version "$version"; then
 			die "channel manifest has no valid version"
 		fi
+	fi
+
+	if [ "${INSTALL_TEST_RESOLVE_ONLY:-}" = "1" ]; then
+		echo "Resolved version: $version"
+		exit 0
 	fi
 
 	local artifact="bukapanel_${version}_linux_${arch}.tar.gz"
@@ -244,6 +310,9 @@ main() {
 	if [ ! -x "$src/bukapanel" ]; then
 		die "release archive is missing bukapanel binary"
 	fi
+
+	show_eula "$src/EULA.txt"
+	accept_eula "$accept_yes"
 
 	"$src/bukapanel" setup --channel "$channel" "${setup_args[@]}"
 }

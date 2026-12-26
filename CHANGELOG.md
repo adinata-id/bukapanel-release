@@ -2,6 +2,22 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-rc.1
+
+This is the v0.1.0 release candidate and includes all v0.1.0 capabilities:
+
+- Installer and updates: one-command install on Debian 12 and 13 and Ubuntu 24.04 and 26.04 on amd64 and arm64 with signature and checksum verification, the license terms shown and accepted during install, an optional swap file on small servers, `bukapanel update` with a database snapshot and automatic rollback, automatic panel updates off by default, and `status`, `doctor`, `doctor --bundle`, `rebuild` and `state:backup`/`state:restore`.
+- Panel and accounts: HTTPS panel with a forced first-login password change, TOTP two-factor authentication that an admin can require for every account, sessions, audit log, admin and user accounts, shared limit packages, site collaborators and ownership transfer.
+- Sites and PHP: static, PHP and reverse proxy sites, nginx with custom directives, PHP branches and extensions, per-version and per-site PHP settings and updates, cron jobs, SFTP, site logs, and certificates with HTTP or Cloudflare DNS validation, import and renewal reminders.
+- Databases: MariaDB, MySQL and PostgreSQL databases and users with grants, export and import, and one-click phpMyAdmin sign-on limited to the site's databases.
+- Backups and migration: manual or scheduled backups to local disk or S3-compatible storage, optional encryption, restore on the same server or as a new site, import of a site archive and SQL dump including WordPress `wp-config.php` rewriting, and panel state backup and restore.
+- File manager: per-site files and folder sizes, chunked uploads with resume up to 500 MB, downloads and folder archives, a text editor with conflict checks, permissions, and archive create and extract.
+- Security and mail: firewall rules that confirm or revert automatically, fail2ban jails with banned addresses, unban and allow-list, and a mail relay with a test message that carries panel notifications by email.
+- Dashboard, software and notifications: CPU, memory, swap, disk and load, service states, panel and PHP updates, expiring certificates, recent tasks and live task logs, in-panel and email notifications, and a software catalog for nginx, PHP, database engines, phpMyAdmin, Redis, Memcached, fail2ban, ImageMagick, Git, Composer and WP-CLI.
+- Docker: Docker Engine and Compose stacks with encrypted environment values, published ports on loopback by default, container start, stop, restart, remove and logs, image, volume and network management and prune, and Expose with a domain and certificate.
+- WordPress: one-step install, inventory refresh, one-click wp-admin login, core, plugin and theme updates with automatic backup and maintenance mode, plugin and theme management, and nginx rules for WordPress sites.
+- Planned testing before the final 0.1.0 release: all four supported systems (Debian 12 and 13, Ubuntu 24.04 and 26.04) on amd64 and arm64 including a real arm64 install, an update from every earlier release including forced update failures and key rotation, and a 24-hour memory soak.
+
 ## 0.1.0-beta.1
 
 - WordPress toolkit: one-step install on a PHP site with the WordPress preset, with the admin password shown once, plus inventory and scheduled refresh.
@@ -11,6 +27,9 @@ BukaPanel is currently in pre-release alpha. Release notes for each version are 
 - Maintenance mode, debug logging, auto-update and system cron toggles, core checksum verification, and `bukapanel doctor` drift reporting.
 - WordPress nginx preset rules for subdirectory installs and hidden files, with wp-login.php rate limiting and xmlrpc.php refusal.
 - PHP: the zip extension is installed with each PHP branch so WP-CLI can extract WordPress and extension archives.
+- Verification run in a fresh Debian 12 container (2 GB memory limit) installed from the alpha channel: the public installer reported BukaPanel 0.1.0-beta.1, nginx 1.30.9, PHP 8.5 and MariaDB 10.11.19; WordPress 7.2 installed on a PHP site with the WordPress preset, the admin password was shown once and refused a second time, the revealed password logged in to wp-admin, and one-click login accepted a fresh token once and refused reuse, guesses and stale tokens. Importing a real WordPress 7.2 archive with its SQL dump rewrote `DB_NAME`, `DB_USER`, `DB_PASSWORD` and `DB_HOST` in `wp-config.php` as the site user; installing and activating `classic-widgets` and updating a plugin by slug both worked with an automatic backup and maintenance mode off; updates without an automatic target and at the package backup and disk limits were refused with the form messages and started no task; the WordPress page, navigation entry and site tab appeared as expected.
+- Verification memory: after ten idle minutes `systemctl show -p MemoryCurrent` reported 14,446,592 bytes for `bukapanel` and 156,450,816 bytes for `bukapanel-worker` (170,897,408 bytes combined). The worker cgroup held about 141 MB of reclaimable file cache from the automatic backup, above the 150 MB combined expectation.
+- Issues found in the beta.1 run: importing a WordPress site did not refresh the WordPress inventory, so the site's WordPress tab stayed empty until Refresh was clicked, after which it listed the install with its pending plugin update. `Update all` created the automatic backup and updated WordPress core and Akismet, then failed at the theme step with `theme update: Error: No themes updated.` and left maintenance mode off.
 
 ## 0.1.0-alpha.8
 
