@@ -2,6 +2,12 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-rc.4
+
+This candidate replaces 0.1.0-rc.3. All checks that ran on rc.3 are repeated on this version.
+
+- Software: PHP and MariaDB now install on a fresh Ubuntu cloud server whose package lists start empty. BukaPanel refreshes the package lists before installing software.
+
 ## 0.1.0-rc.3
 
 This candidate replaces 0.1.0-rc.2. All checks that ran on rc.2 are repeated on this version.
