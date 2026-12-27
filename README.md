@@ -16,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/i
 
 Until the first stable release the alpha channel is the one to install. Change `--channel alpha` to `stable` once a stable release is published.
 
-Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64.
+Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64.
 
 See [Installing BukaPanel](docs/install.md) for how interactive and unattended installs work, the license terms and first login.
 

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-BukaPanel runs on Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64 and arm64.
+BukaPanel runs on Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64.
 
 Install on a fresh server as root with sudo. Ports 80 and 443 must be free. The installer warns when a web server, PHP, a database server or another control panel is already installed; the options list explains how to continue.
 

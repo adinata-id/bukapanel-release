@@ -85,7 +85,7 @@ Other data and backup commands:
 
 - `sudo bukapanel backups:tick` starts due backups and prunes old ones.
 - `sudo bukapanel db:snapshot <path>` writes a standalone snapshot of the panel database.
-- `sudo bukapanel db:restore <snapshot>` restores the panel database from a snapshot.
+- `sudo bukapanel db:restore [--state-restore] <snapshot>` restores the panel database from a snapshot (`--state-restore` is used internally by `state:restore`).
 - `sudo bukapanel db:daily-snapshot` writes the daily database snapshot.
 - `sudo bukapanel phpmyadmin:sweep` drops expired phpMyAdmin temporary accounts.
 - `sudo bukapanel usage:collect` measures site files and database sizes for package limits.

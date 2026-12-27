@@ -2,6 +2,15 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-rc.3
+
+This candidate replaces 0.1.0-rc.2. All checks that ran on rc.2 are repeated on this version.
+
+- Systems: BukaPanel 0.1.0 is offered for amd64 (x86_64) servers only. arm64 support is deferred and no arm64 download is published; arm64 servers are reported as unsupported during install.
+- Databases: Revoke access on a site's Databases page now asks for confirmation and names the database user and database before removing access.
+- Restores: invalid database or user rename targets and invalid foreign database names are refused before the backup upload is accepted.
+- Command line: the docs for `bukapanel db:restore` now list the `--state-restore` option.
+
 ## 0.1.0-rc.2
 
 This candidate replaces 0.1.0-rc.1. It adds no new features. All checks that ran on rc.1 are repeated on this version.
@@ -25,7 +34,7 @@ This candidate replaces 0.1.0-rc.1. It adds no new features. All checks that ran
 
 This is the v0.1.0 release candidate and includes all v0.1.0 capabilities:
 
-- Installer and updates: one-command install on Debian 12 and 13 and Ubuntu 24.04 and 26.04 on amd64 and arm64 with signature and checksum verification, the license terms shown and accepted during install, an optional swap file on small servers, `bukapanel update` with a database snapshot and automatic rollback, automatic panel updates off by default, and `status`, `doctor`, `doctor --bundle`, `rebuild` and `state:backup`/`state:restore`.
+- Installer and updates: one-command install on Debian 12 and 13 and Ubuntu 24.04 and 26.04 on amd64 with signature and checksum verification, the license terms shown and accepted during install, an optional swap file on small servers, `bukapanel update` with a database snapshot and automatic rollback, automatic panel updates off by default, and `status`, `doctor`, `doctor --bundle`, `rebuild` and `state:backup`/`state:restore`.
 - Panel and accounts: HTTPS panel with a forced first-login password change, TOTP two-factor authentication that an admin can require for every account, sessions, audit log, admin and user accounts, shared limit packages, site collaborators and ownership transfer.
 - Sites and PHP: static, PHP and reverse proxy sites, nginx with custom directives, PHP branches and extensions, per-version and per-site PHP settings and updates, cron jobs, SFTP, site logs, and certificates with HTTP or Cloudflare DNS validation, import and renewal reminders.
 - Databases: MariaDB, MySQL and PostgreSQL databases and users with grants, export and import, and one-click phpMyAdmin sign-on limited to the site's databases.
@@ -35,7 +44,7 @@ This is the v0.1.0 release candidate and includes all v0.1.0 capabilities:
 - Dashboard, software and notifications: CPU, memory, swap, disk and load, service states, panel and PHP updates, expiring certificates, recent tasks and live task logs, in-panel and email notifications, and a software catalog for nginx, PHP, database engines, phpMyAdmin, Redis, Memcached, fail2ban, ImageMagick, Git, Composer and WP-CLI.
 - Docker: Docker Engine and Compose stacks with encrypted environment values, published ports on loopback by default, container start, stop, restart, remove and logs, image, volume and network management and prune, and Expose with a domain and certificate.
 - WordPress: one-step install, inventory refresh, one-click wp-admin login, core, plugin and theme updates with automatic backup and maintenance mode, plugin and theme management, and nginx rules for WordPress sites.
-- Planned testing before the final 0.1.0 release: all four supported systems (Debian 12 and 13, Ubuntu 24.04 and 26.04) on amd64 and arm64 including a real arm64 install, an update from every earlier release including forced update failures and key rotation, and a 24-hour memory soak.
+- Planned testing before the final 0.1.0 release: all four supported systems (Debian 12 and 13, Ubuntu 24.04 and 26.04) on amd64, an update from every earlier release including forced update failures and key rotation, and a 24-hour memory soak.
 
 ## 0.1.0-beta.1
 
@@ -133,7 +142,7 @@ This is the v0.1.0 release candidate and includes all v0.1.0 capabilities:
 
 First public pre-release. This build lays the panel foundation:
 
-- One-command installer for Debian 12/13 and Ubuntu 24.04/26.04 on amd64 and arm64, verifying release signatures and checksums against embedded public keys.
+- One-command installer for Debian 12/13 and Ubuntu 24.04/26.04 on amd64, verifying release signatures and checksums against embedded public keys.
 - Panel served over HTTPS on port 8443 with a self-signed certificate, host-header checks, and SQLite in WAL mode with full sync.
 - Admin account with forced first-login password change, TOTP two-factor authentication, sessions, and an audit log.
 - Dashboard with system status, tasks with live log output, `status` and `doctor` diagnostics (including `doctor --bundle`), database snapshots, and scheduled update checks.

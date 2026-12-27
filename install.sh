@@ -47,7 +47,7 @@ Any other arguments are passed to bukapanel setup, for example:
 
 The installer prints EULA.txt from the verified release and asks you to accept it; --yes accepts the terms for unattended installs.
 
-Supported systems: Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04 (amd64, arm64).
+Supported systems: Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04 (amd64).
 
 Environment variables:
   BUKAPANEL_RELEASE_URL   Base URL for channel manifests
@@ -213,14 +213,11 @@ main() {
 	done < "$os_release_file"
 	os_id="${os_id,,}"
 
-	local supported_systems="Supported systems: Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04"
+	local supported_systems="Supported systems: Debian 12, Debian 13, Ubuntu 24.04, Ubuntu 26.04 (amd64)"
 	local arch=""
 	case "$(uname -m)" in
 	x86_64 | amd64)
 		arch="amd64"
-		;;
-	aarch64 | arm64)
-		arch="arm64"
 		;;
 	*)
 		die "unsupported architecture: $(uname -m). $supported_systems"

@@ -9,6 +9,7 @@ These features and limits are not part of BukaPanel 0.1:
 - AI features and MCP.
 - Managing several servers from one panel.
 - RHEL-family systems.
+- ARM64 (aarch64) servers. Version 0.1 supports amd64 (x86_64) only.
 - Apache, mod_php and `.htaccess`.
 - A native Node.js runtime and managed long-running services. Node apps run in Docker.
 - Reseller accounts.
