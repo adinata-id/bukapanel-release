@@ -32,7 +32,7 @@ Installer options:
 - `--db mariadb|mysql|postgresql|none`: database engine to install (default: `mariadb`; `none` skips it)
 - `--no-swap`: do not create a swap file on a server with less than 1 GB of memory
 - `--force`: continue when a web server, PHP, a database server or another control panel is already installed (ports 80 and 443 must still be free)
-- `--yes`: continue without confirmation prompts (required for unattended installs when warnings are present)
+- `--yes`: accept the license terms and continue without prompts (required for every unattended install)
 - `--help`: show the installer help and exit
 
 For an unattended install, for example:

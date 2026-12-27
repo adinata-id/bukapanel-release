@@ -20,7 +20,22 @@ Retention keeps the newest 1 to 100 successful backups for the schedule; the def
 
 On the same server, choose Restore on a backup in the site's Backups tab. Restore replaces the site's files, databases, cron jobs and custom nginx directives with the backup's contents.
 
-To restore onto another server, configure the same backup target on that server. On the Backups page, choose Restore a backup as a new site, pick the target and archive, and optionally enter a new domain. The restore creates the site and its Linux user from the archive.
+To restore onto another server, configure the same backup target on that server. On the Backups page, choose Restore a backup as a new site, pick the target and archive, and enter a new domain. A new domain is required when restoring as a new site. The restore creates the site and its Linux user from the archive.
+
+If the original site is on the same server, its database names are already taken. The panel then gives the copy's databases and database users new names. The database passwords stay the same.
+
+- **WordPress and Laravel** copies start automatically. The panel writes the new names into `wp-config.php` or `.env` first, so the copy never uses the original site's database.
+- **Other applications** stay suspended, because the panel cannot be sure where they keep their database settings. The task log shows the database and user names to use. Change them in the site's Files tab, then resume the site.
+
+WordPress or Laravel copies also stay suspended when their configuration is unusual, for example when `wp-config.php` loads another file, when another file still names the original database, or when the site uses a database that is not in the backup. The task log says what to check.
+
+A suspended copy does not run: visitors see an error page, and PHP, cron jobs and SFTP are off. The Files tab still works.
+
+A files-only copy stays suspended when the original database is on the same server, because the files still point to it. Give the copy its own database, change the settings in the Files tab, then resume the site.
+
+A WordPress copy keeps the address stored in the backup, so it redirects to the original domain until you change `siteurl` and `home` to the new domain.
+
+The panel detects an encrypted archive from the file itself. A target passphrase is required to restore an encrypted archive; a plain archive restores even when the target has a passphrase.
 
 ## Panel state backup and restore
 

@@ -30,7 +30,7 @@ Pass the email, hostname and other options from [the README list](../README.md#i
 
 ## License terms
 
-The installer prints `EULA.txt` from the verified release before it changes the server. Type `y` or `yes` at the prompt to accept the terms. Any other answer stops the install.
+The installer installs its required apt packages (`ca-certificates`, `curl`, `openssl` and `tar`), downloads and verifies the release, then prints `EULA.txt` before running setup. Type `y` or `yes` at the prompt to accept the terms. Any other answer stops the install.
 
 For unattended installs, pass `--yes` to accept the license terms. The same terms ship with every release in `EULA.txt`.
 

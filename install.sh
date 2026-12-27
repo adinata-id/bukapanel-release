@@ -8,7 +8,7 @@
 #                          version and exits before downloading.
 #   INSTALL_TEST_EULA_FILE  Prints this EULA file and runs the acceptance check
 #                          before the root check, then exits.
-#   INSTALL_TEST_EULA_YES=1  Accepts the EULA in the test hook without prompting.
+#   INSTALL_TEST_EULA_YES=1  Accepts the EULA in the test hook without prompting (defaults to --yes).
 #
 # Environment:
 #   BUKAPANEL_RELEASE_URL  Base URL for channel manifests
@@ -155,6 +155,9 @@ main() {
 		--)
 			shift
 			while [ "$#" -gt 0 ]; do
+				if [ "$1" = "--yes" ]; then
+					accept_yes=1
+				fi
 				setup_args+=("$1")
 				shift
 			done
@@ -179,7 +182,7 @@ main() {
 
 	if [ -n "${INSTALL_TEST_EULA_FILE:-}" ]; then
 		show_eula "$INSTALL_TEST_EULA_FILE"
-		accept_eula "${INSTALL_TEST_EULA_YES:-0}"
+		accept_eula "${INSTALL_TEST_EULA_YES:-$accept_yes}"
 		exit 0
 	fi
 
@@ -255,7 +258,26 @@ main() {
 
 	local version="$requested_version"
 	if [ -z "$version" ]; then
-		if ! curl -fsSL "${release_url%/}/channels/${channel}.json" -o "$tmp/channel.json"; then
+		local fetch_status=0
+		local http_status=""
+		http_status="$(curl -sSL -o "$tmp/channel.json" -w '%{http_code}' "${release_url%/}/channels/${channel}.json")" || fetch_status=$?
+		local missing=0
+		if [ "$fetch_status" -ne 0 ]; then
+			if [ "$fetch_status" -eq 37 ] && [ "$http_status" = "000" ]; then
+				missing=1
+			else
+				die "Could not fetch the ${channel} channel manifest."
+			fi
+		else
+			case "$http_status" in
+			2?? | 000) ;;
+			404) missing=1 ;;
+			*)
+				die "Could not fetch the ${channel} channel manifest."
+				;;
+			esac
+		fi
+		if [ "$missing" -eq 1 ]; then
 			if [ "$channel" = "stable" ]; then
 				die "No release is available on the stable channel yet. Use --channel alpha to install a pre-release."
 			fi

@@ -16,9 +16,9 @@ The token signs in a WordPress administrator only. It is stored hashed, cleared 
 
 The WordPress tab lists pending core, plugin and theme updates and can update core, plugins, themes or all of them. Each update takes a backup to the automatic backup target first and refuses to run when no automatic target is configured.
 
-The panel keeps the three newest automatic backups for the site. WordPress runs in maintenance mode only while it works, and maintenance mode is turned off afterwards. A failed update does not leave the site in maintenance mode.
+The panel keeps the three newest automatic backups for the site. WordPress runs in maintenance mode only while it works, and maintenance mode is turned off afterwards. A failed update does not leave the site in maintenance mode. If you turned maintenance mode on in the panel before an update, the panel keeps it on until you turn it off; a temporary maintenance file left by WordPress or a plugin is cleared.
 
-The WordPress tab also verifies core files against the official checksums and refreshes the inventory of installs, plugins and themes. The scheduled refresh keeps pending update counts current.
+The WordPress tab also verifies core files against the official checksums, listing changed, missing and unexpected extra files, and refreshes the inventory of installs, plugins and themes. The scheduled refresh keeps pending update counts current.
 
 ## WordPress toggles
 
@@ -27,7 +27,7 @@ The WordPress tab has per-install toggles:
 - Maintenance mode: puts the site in maintenance mode until turned off.
 - Debug mode: writes errors to the site's PHP error log instead of displaying them.
 - Core updates: choose minor and major releases, minor releases only, or no core updates.
-- Update plugins automatically and Update themes automatically: turn WordPress automatic updates on for plugins and themes.
+- Update plugins automatically and Update themes automatically: turn WordPress automatic updates on for plugins and themes. When only some plugins or themes update automatically, the page says so; saving the form without changing those switches leaves them as they are.
 - Use system cron: runs WordPress cron events every five minutes from a site cron job instead of page visits.
 
 ## Blocked files
@@ -35,3 +35,5 @@ The WordPress tab has per-install toggles:
 On a site with the WordPress preset, nginx refuses PHP files under `wp-content/uploads` and blocks `xmlrpc.php` unless Allow xmlrpc.php is turned on in the site's web settings. WordPress login attempts are rate limited.
 
 The WordPress preset also denies dotfiles. These rules are written into the generated nginx configuration and reapplied by `sudo bukapanel rebuild`.
+
+For a WordPress install in a subfolder, nginx sends requests that do not match a file to that subfolder's `index.php`, so pretty permalinks work. The panel adds and removes these rules when the WordPress inventory refresh finds or loses a subfolder install.

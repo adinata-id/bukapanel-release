@@ -14,7 +14,7 @@ Create the site in BukaPanel with the same domain and PHP branch. Add a database
 
 On FASTPANEL, create an archive of the site's files as tar.gz or zip. On BukaPanel, open the new site's Files tab, upload the archive into `htdocs` and extract it with the target folder empty.
 
-If the archive is large, upload it with the resumable uploader or copy the files over SFTP into the site's `htdocs`. Check that file permissions let the site user read the files.
+The Files extractor accepts archives with at most 10,000 entries and 1 GiB of uncompressed content. For a larger site, use Sites > Import, which accepts zip or tar.gz archives up to 1 GiB compressed and 64 GiB extracted and keeps at most 64 MiB of entry paths and link targets in memory (each entry counts 64 bytes plus its path and link target, about 500,000 entries with 60-character paths); if the site is larger than that, copy the files over SFTP into the site's `htdocs`. Check that file permissions let the site user read the files.
 
 ## Import the database
 

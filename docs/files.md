@@ -12,7 +12,7 @@ Uploads of up to 500 MB use resumable chunks. An unfinished upload can be cancel
 
 Use Compress to create a zip or tar.gz archive of a file or folder. Use Extract on a zip or tar.gz archive to unpack it into a target folder under `htdocs`; leave the target empty to extract into `htdocs`.
 
-Extraction refuses entries that would write outside the target folder, such as `..` paths or absolute paths. An archive extracted inside the target folder never writes outside `htdocs`.
+Extraction refuses entries that would write outside the target folder, such as `..` paths or absolute paths. An archive extracted inside the target folder never writes outside `htdocs`. Extraction accepts archives with at most 10,000 entries and 1 GiB of uncompressed content. For a larger site, use Sites > Import, which accepts zip or tar.gz archives up to 1 GiB compressed and 64 GiB extracted. Import keeps at most 64 MiB of entry paths and link targets in memory (each entry counts 64 bytes plus its path and link target, about 500,000 entries with 60-character paths). If the site is larger than that, copy the files over SFTP into `htdocs`.
 
 ## Editing files
 

@@ -67,7 +67,7 @@ Restore a panel state backup:
 
 `sudo bukapanel state:restore /root/bukapanel-state.tar.gz`
 
-The restore prompts for the backup passphrase, replaces the panel database and keeps `APP_KEY`. Run `sudo bukapanel rebuild` afterwards.
+The restore prompts for the backup passphrase, puts back the panel database and the `APP_KEY` stored in the backup, and restarts the panel services. Run `sudo bukapanel rebuild` afterwards.
 
 Back up a site to a backup target:
 

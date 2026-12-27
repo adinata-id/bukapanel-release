@@ -10,7 +10,7 @@ Each site's Databases tab lists its databases and users. The panel creates datab
 
 Open a site's Databases tab or the Databases page and create a database. Choose the engine, the database name and an optional user name. The default user name matches the database name.
 
-The panel shows the host, database name, user name and password once. Create more users with Create a database user, then grant each user access to the databases it needs on the same tab. You can change a user's password, remove a grant, or delete a user or database at any time.
+The panel shows the host, database name, user name and password once. Create more users with Create a database user, then grant each user access to the databases it needs on the same tab. Choose Revoke access beside a user under Access to remove one grant. You can change a user's password or delete a user or database at any time.
 
 ## Export and import
 
@@ -20,7 +20,7 @@ Exports use the database engine's own dump tools. Imports apply the dump only to
 
 ## phpMyAdmin
 
-phpMyAdmin is available for MariaDB and MySQL databases, not PostgreSQL. Choose phpMyAdmin on a database row to sign in with one click.
+phpMyAdmin is available for MariaDB and MySQL databases, not PostgreSQL. Choose Open phpMyAdmin on a database row on the Databases page or the site's Databases tab to sign in with one click.
 
 The panel creates a temporary `pma_` user scoped to the database, opens phpMyAdmin on its own origin and expires the session after 10 minutes. The temporary account and its grant are removed when the session ends or the sweep command runs. The panel session is not shared with phpMyAdmin.
 

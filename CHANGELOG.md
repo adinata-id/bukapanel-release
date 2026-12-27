@@ -2,6 +2,25 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-rc.2
+
+This candidate replaces 0.1.0-rc.1. It adds no new features. All checks that ran on rc.1 are repeated on this version.
+
+- Restores: a copy restored beside the original site can no longer run against the original site's database. WordPress and Laravel copies get their new database names and start automatically; other applications stay suspended until you check their database settings.
+- Restores: an encrypted backup is recognised from the file itself, so old backups still restore after you add or remove the passphrase on a target.
+- Backups: a site that is too large to restore is now refused when the backup is made, not when you need it back.
+- Backups: a schedule made by a user stops writing to a target after an admin closes that target to users.
+- Databases: one database user can now have access to several databases. Choose Revoke access on a database's user list to remove one access, and Open phpMyAdmin on the Databases page to sign in from any database row.
+- PHP: several PHP changes within a few seconds no longer stop PHP for every site on that version.
+- Rebuild: `bukapanel rebuild` also restores PHP settings and the panel certificate, and it continues with the other parts when one fails. `bukapanel doctor` now checks both.
+- Doctor: the diagnostics bundle hides more passwords, tokens and addresses, and it lists the system and software versions.
+- WordPress: failed settings changes now show the reason and a Try again button. Core file verification no longer trusts files inside the site. Refresh stays fast on servers with many installs.
+- WordPress: an update that is interrupted no longer reopens a half-updated site by itself.
+- WordPress: pretty permalinks now work for a WordPress install in a subfolder. The web server settings are updated when the WordPress inventory finds or loses that install.
+- Import: reverse proxy sites no longer show the Import page, because they have no files to import.
+- Installer: clearer messages when a download fails, and an installed FASTPANEL is detected.
+- Audit log: certificate checks, firewall setup and restores from the command line are now recorded.
+
 ## 0.1.0-rc.1
 
 This is the v0.1.0 release candidate and includes all v0.1.0 capabilities:
