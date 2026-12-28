@@ -2,6 +2,13 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-rc.5
+
+This candidate replaces 0.1.0-rc.4. All checks that ran on rc.4 are repeated on this version.
+
+- Performance: the phpMyAdmin session sweep checks for temporary database accounts at most every 15 minutes, so the privileged helper exits after a minute of inactivity and frees its memory on small servers.
+- Testing: the memory soak tool waits for nginx to reload a new site and removes its test upload from any working directory.
+
 ## 0.1.0-rc.4
 
 This candidate replaces 0.1.0-rc.3. All checks that ran on rc.3 are repeated on this version.
