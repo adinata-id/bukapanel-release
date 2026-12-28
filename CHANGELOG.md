@@ -2,6 +2,12 @@
 
 BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.0-rc.6
+
+This candidate replaces 0.1.0-rc.5. All checks that ran on rc.5 are repeated on this version.
+
+- Command line: `bukapanel phpmyadmin:sweep --force` scans for orphan temporary database accounts immediately; the scheduled sweep still runs the scan at most every 15 minutes.
+
 ## 0.1.0-rc.5
 
 This candidate replaces 0.1.0-rc.4. All checks that ran on rc.4 are repeated on this version.
