@@ -1,6 +1,6 @@
 # BukaPanel
 
-BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. This is the v0.1.0 release candidate. See the [Documentation](docs/index.md) for install and feature guides.
+BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. BukaPanel v0.1.0 is released. See the [Documentation](docs/index.md) for install and feature guides.
 
 ## Documentation
 
@@ -11,10 +11,8 @@ User documentation is in [docs/index.md](docs/index.md). It covers installing Bu
 On a fresh, supported server, run:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/install.sh -o install.sh && sudo bash install.sh --channel alpha
+curl -fsSL https://raw.githubusercontent.com/adinata-id/bukapanel-release/main/install.sh -o install.sh && sudo bash install.sh
 ```
-
-Until the first stable release the alpha channel is the one to install. Change `--channel alpha` to `stable` once a stable release is published.
 
 Supported systems: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64.
 
@@ -38,7 +36,7 @@ Installer options:
 For an unattended install, for example:
 
 ```sh
-sudo bash install.sh --channel alpha --email admin@example.com --hostname panel.example.com --yes
+sudo bash install.sh --email admin@example.com --hostname panel.example.com --yes
 ```
 
 ## Updating

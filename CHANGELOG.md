@@ -1,6 +1,27 @@
 # Changelog
 
-BukaPanel is currently in pre-release alpha. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+BukaPanel v0.1.0 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+
+## 0.1.0
+
+BukaPanel 0.1.0 is the first stable release. It runs on Debian 12 and 13 and Ubuntu 24.04 and 26.04 on amd64 (x86_64) servers only; arm64 is not supported in this release.
+
+- Installer and updates: one-command install with signature and checksum verification, the license terms shown and accepted during install, an optional swap file on small servers, `bukapanel update` with a database snapshot and automatic rollback, automatic panel updates off by default, and `status`, `doctor`, `doctor --bundle`, `rebuild` and `state:backup`/`state:restore`.
+- Panel and accounts: HTTPS panel with a forced first-login password change, TOTP two-factor authentication that an admin can require for every account, sessions, audit log, admin and user accounts, shared limit packages, site collaborators and ownership transfer.
+- Sites and PHP: static, PHP and reverse proxy sites, nginx with custom directives, PHP branches and extensions, per-version and per-site PHP settings and updates, cron jobs, SFTP, site logs, and certificates with HTTP or Cloudflare DNS validation, import and renewal reminders.
+- Databases: MariaDB, MySQL and PostgreSQL databases and users with grants, export and import, and one-click phpMyAdmin sign-on limited to the site's databases.
+- Backups and migration: manual or scheduled backups to local disk or S3-compatible storage, optional encryption, restore on the same server or as a new site, import of a site archive and SQL dump including WordPress `wp-config.php` rewriting, and panel state backup and restore.
+- File manager: per-site files and folder sizes, chunked uploads with resume up to 500 MB, downloads and folder archives, a text editor with conflict checks, permissions, and archive create and extract.
+- Security and mail: firewall rules that confirm or revert automatically, fail2ban jails with banned addresses, unban and allow-list, and a mail relay with a test message that carries panel notifications by email.
+- Dashboard, software and notifications: CPU, memory, swap, disk and load, service states, panel and PHP updates, expiring certificates, recent tasks and live task logs, in-panel and email notifications, and a software catalog for nginx, PHP, database engines, phpMyAdmin, Redis, Memcached, fail2ban, ImageMagick, Git, Composer and WP-CLI.
+- Docker: Docker Engine and Compose stacks with encrypted environment values, published ports on loopback by default, container start, stop, restart, remove and logs, image, volume and network management and prune, and Expose with a domain and certificate.
+- WordPress: one-step install, inventory refresh, one-click wp-admin login, core, plugin and theme updates with automatic backup and maintenance mode, plugin and theme management, and nginx rules for WordPress sites.
+
+Idle memory: 28 MB for the two panel processes with 20 sites.
+
+The 24-hour memory soak on a 1 GB server passed with `PASS soak samples=284 retained=278 max_kib=71528 slope_kib_per_24h=-240` (peak RSS 71,528 KiB against the 153,600 KiB limit; no upward trend).
+
+Tested before release: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64; updates from every earlier release (0.1.0-alpha.1 through 0.1.0-rc.6), including forced update failures and signing key rotation; and the 24-hour memory soak.
 
 ## 0.1.0-rc.6
 
