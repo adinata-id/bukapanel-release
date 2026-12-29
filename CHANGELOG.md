@@ -1,6 +1,24 @@
 # Changelog
 
-BukaPanel v0.1.1-rc.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+
+## 0.1.1
+
+This patch release fixes installer, security and reliability issues found after 0.1.0 and includes the `go.laravel.com` v0.7.0 update.
+
+- Installer: `apt-get` now waits up to 5 minutes for the dpkg lock and runs non-interactively, and is skipped when its packages are already present, so installs no longer fail while `unattended-upgrades` holds the lock.
+- Installer: setup rolls back a failed install instead of leaving a half-installed panel behind, and retries explain how to clean up an interrupted install.
+- Installer: an executable temporary directory is used when `/tmp` is mounted `noexec`, downloads have timeouts and retries, and the channel manifest version is read safely from single-line JSON.
+- Setup: `--port 80` and `--port 443` are refused because nginx uses those ports, `--port 65535` explains that phpMyAdmin uses the next port, and `--help` lists `--admin-user` and `--no-swap`.
+- Panel: the panel and phpMyAdmin listeners accept IPv6 connections, phpMyAdmin sign-on and expired-session redirects keep the accessed host and IPv6 brackets, and expired sessions return to the accessed host instead of `APP_URL`.
+- Panel: a failure to bind or serve the HTTPS listeners stops the service so systemd restarts it, `X-Bukapanel-PMA-Origin` is stripped from panel requests, the internal proxy accepts only `X-Forwarded-For` and `X-Forwarded-Proto`, and cleaned `/__pma` paths are denied.
+- Software: the PHP keyring is installed through `apt-get` so it waits for the dpkg lock, phpMyAdmin archives install across filesystems without deleting the previous copy first, and firewall and phpMyAdmin installs refresh package lists first.
+- Certificates and tasks: blocked certificate renewals only run inside the 30-day renewal window and back off, and reaping an interrupted task restores stuck site and certificate states.
+- Backups: S3 targets use automatic bucket lookup so modern AWS S3 and virtual-hosted-only endpoints work.
+- Two-factor authentication: page history is encrypted on two-factor pages, TOTP codes and recovery codes cannot be reused concurrently, and file manager requests read the current `XSRF-TOKEN` cookie.
+- Panel UI: update progress polls without reloading while the panel is still running, the audit filter form and toggle switches stay in sync after server responses, and the top navigation has a menu on narrow screens.
+
+Tested before release: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64; updates from 0.1.0 and earlier releases; and a fresh install with the dpkg lock held and `/tmp` mounted `noexec`.
 
 ## 0.1.1-rc.1
 
