@@ -36,7 +36,9 @@ Options:
   --version <version>       Install a specific version
   --php <versions|none>     PHP versions to install, comma-separated (default: recommended)
   --db <mariadb|mysql|postgresql|none>  Database engine to install (default: mariadb)
-  --force                   Continue when a web server or PHP is already installed
+  --admin-user <name>       Admin account name (default: admin)
+  --no-swap                 Do not create a swap file on servers with less than 1 GB of memory
+  --force                   Continue when a web server, PHP, database server or another control panel is already installed
   --yes                     Accept the license terms and continue without prompts (passed to setup)
   -h, --help                Show this help and exit
   --                        Pass all remaining arguments to bukapanel setup
@@ -102,6 +104,56 @@ MCowBQYDK2VwAyEAhcxPm/BGDrRnXbBD79zy4UjA+AimyrEvzIcuhBj56tA=
 -----END PUBLIC KEY-----
 BUKAPANEL_PUBLIC_KEY
 	:
+}
+
+have_bootstrap_deps() {
+	command -v curl >/dev/null 2>&1 &&
+		command -v openssl >/dev/null 2>&1 &&
+		command -v tar >/dev/null 2>&1 &&
+		[ -s /etc/ssl/certs/ca-certificates.crt ]
+}
+
+install_bootstrap_deps() {
+	if have_bootstrap_deps; then
+		return 0
+	fi
+	local apt_env=(env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a APT_LISTCHANGES_FRONTEND=none)
+	local apt_opts=(-o DPkg::Lock::Timeout=300)
+	if ! "${apt_env[@]}" apt-get "${apt_opts[@]}" install -y ca-certificates curl openssl tar; then
+		if ! "${apt_env[@]}" apt-get "${apt_opts[@]}" update; then
+			die "apt-get update failed"
+		fi
+		if ! "${apt_env[@]}" apt-get "${apt_opts[@]}" install -y ca-certificates curl openssl tar; then
+			die "failed to install dependencies"
+		fi
+	fi
+}
+
+dir_is_executable() {
+	local probe="$1/.exec-probe"
+	printf '#!/bin/sh\nexit 0\n' > "$probe"
+	chmod 0700 "$probe"
+	local ok=0
+	if "$probe" >/dev/null 2>&1; then
+		ok=1
+	fi
+	rm -f "$probe"
+	[ "$ok" -eq 1 ]
+}
+
+make_exec_tmpdir() {
+	local candidate=""
+	local dir=""
+	for candidate in "${TMPDIR:-/tmp}" /var/tmp /usr/local/lib; do
+		[ -d "$candidate" ] || continue
+		dir="$(mktemp -d "${candidate%/}/.bukapanel-install.XXXXXX")" || continue
+		if dir_is_executable "$dir"; then
+			printf '%s\n' "$dir"
+			return 0
+		fi
+		rm -rf "$dir"
+	done
+	die "could not find an executable temporary directory (is /tmp mounted noexec?)"
 }
 
 cleanup() {
@@ -232,22 +284,26 @@ main() {
 	esac
 
 	if [ -e /usr/local/lib/bukapanel ]; then
-		die "BukaPanel is already installed. Run \`bukapanel update\` instead."
+		if [ -f /usr/local/lib/bukapanel/.installed ] || {
+			[ -x /usr/local/lib/bukapanel/current/bukapanel ] &&
+				[ -f /etc/bukapanel/bukapanel.env ] &&
+				[ -f /var/lib/bukapanel/panel.db ]
+		}; then
+			die "BukaPanel is already installed. Run \`bukapanel update\` instead."
+		fi
+		die "An incomplete BukaPanel installation was found at /usr/local/lib/bukapanel (no /var/lib/bukapanel/panel.db). Remove /usr/local/lib/bukapanel, /usr/local/bin/bukapanel, and /etc/bukapanel/bukapanel.env, then re-run install.sh."
 	fi
 
 	if [ "${INSTALL_TEST_RESOLVE_ONLY:-}" != "1" ]; then
-		if ! apt-get install -y ca-certificates curl openssl tar; then
-			if ! apt-get update; then
-				die "apt-get update failed"
-			fi
-			if ! apt-get install -y ca-certificates curl openssl tar; then
-				die "failed to install dependencies"
-			fi
-		fi
+		install_bootstrap_deps
 	fi
 
 	local tmp=""
-	tmp="$(mktemp -d)"
+	if [ "${INSTALL_TEST_RESOLVE_ONLY:-}" = "1" ]; then
+		tmp="$(mktemp -d)"
+	else
+		tmp="$(make_exec_tmpdir)"
+	fi
 	trap cleanup EXIT
 
 	local release_url="${BUKAPANEL_RELEASE_URL:-https://raw.githubusercontent.com/adinata-id/bukapanel-release/main}"
@@ -257,7 +313,7 @@ main() {
 	if [ -z "$version" ]; then
 		local fetch_status=0
 		local http_status=""
-		http_status="$(curl -sSL -o "$tmp/channel.json" -w '%{http_code}' "${release_url%/}/channels/${channel}.json")" || fetch_status=$?
+		http_status="$(curl -sSL --connect-timeout 15 --max-time 30 --retry 3 --retry-delay 2 -o "$tmp/channel.json" -w '%{http_code}' "${release_url%/}/channels/${channel}.json")" || fetch_status=$?
 		local missing=0
 		if [ "$fetch_status" -ne 0 ]; then
 			if [ "$fetch_status" -eq 37 ] && [ "$http_status" = "000" ]; then
@@ -280,7 +336,7 @@ main() {
 			fi
 			die "Could not fetch the alpha channel manifest."
 		fi
-		version="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$tmp/channel.json" | head -n 1)"
+		version="$(grep -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$tmp/channel.json" | head -n 1 | sed -E 's/.*"([^"]+)"$/\1/' || true)"
 		if ! is_valid_version "$version"; then
 			die "channel manifest has no valid version"
 		fi
@@ -294,9 +350,9 @@ main() {
 	local artifact="bukapanel_${version}_linux_${arch}.tar.gz"
 	local download_base="${download_url%/}/v${version}"
 
-	curl -fsSL "$download_base/$artifact" -o "$tmp/$artifact"
-	curl -fsSL "$download_base/SHA256SUMS" -o "$tmp/SHA256SUMS"
-	curl -fsSL "$download_base/SHA256SUMS.sig" -o "$tmp/SHA256SUMS.sig"
+	curl -fsSL --connect-timeout 15 --max-time 300 --retry 3 --retry-delay 2 "$download_base/$artifact" -o "$tmp/$artifact"
+	curl -fsSL --connect-timeout 15 --max-time 60 --retry 3 --retry-delay 2 "$download_base/SHA256SUMS" -o "$tmp/SHA256SUMS"
+	curl -fsSL --connect-timeout 15 --max-time 60 --retry 3 --retry-delay 2 "$download_base/SHA256SUMS.sig" -o "$tmp/SHA256SUMS.sig"
 
 	write_public_keys "$tmp/keys"
 	local keys=("$tmp/keys"/*.pub.pem)
