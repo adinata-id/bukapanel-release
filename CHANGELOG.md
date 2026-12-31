@@ -2,6 +2,13 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.5
+
+This candidate replaces 0.1.2-rc.4 and includes no binary changes.
+
+- Release bar: register the doctor CLI stderr warning (`commands/doctor.go`) as a non-config exemption so the `render-goldens` gate passes for the rc.3 update-gate backfill warning.
+- Includes all 0.1.2-rc.4 fixes: database credential flash cards, Docker service port display, bounded Force DNS TXT verification, and the keyboard focus ring fallback.
+
 ## 0.1.2-rc.4
 
 This candidate replaces 0.1.2-rc.3 and fixes issues found during the fresh-install QA run.
