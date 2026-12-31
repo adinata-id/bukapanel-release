@@ -118,7 +118,7 @@ install_bootstrap_deps() {
 		return 0
 	fi
 	local apt_env=(env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a APT_LISTCHANGES_FRONTEND=none)
-	local apt_opts=(-o DPkg::Lock::Timeout=300)
+	local apt_opts=(-o DPkg::Lock::Timeout=1200)
 	if ! "${apt_env[@]}" apt-get "${apt_opts[@]}" install -y ca-certificates curl openssl tar; then
 		if ! "${apt_env[@]}" apt-get "${apt_opts[@]}" update; then
 			die "apt-get update failed"

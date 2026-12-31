@@ -2,6 +2,16 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.1
+
+This candidate replaces 0.1.1 and adds panel domain and SSL management, connection tests for mail and backups, WordPress and password UX improvements, and a full UI spacing and typography pass.
+
+- Panel domain and SSL: set the panel domain directly from **Settings → SSL** with dynamic `TrustHosts` (no restart), while IP access stays active as a fallback. **Force DNS** uses two manual TXT records (`_bukapanel-verify.<domain>` and `_acme-challenge.<domain>`) with per-record verification before certificate issuance and works with Cloudflare Proxy ON.
+- Mail relay and backups: **Test SMTP** in the relay settings form checks connection, TLS, and authentication without saving or changing Postfix. **Test settings** on backup target forms and table rows verifies Local disk and S3-compatible storage without saving a target.
+- WordPress and auth UX: the **Add WordPress** CTA opens the New site form with the WordPress preset and **Install WordPress now** selected. The `PasswordInput` component adds show/hide controls to Login and every password field.
+- UI, layout, and fallback: collapsed sidebar symmetry (70px) with a top-bar expand control; consistent `p-5` card padding and 20px table edge alignment across all 54 pages; table row actions use `size="sm"`; `HelperUnavailable` explains when the helper service is unreachable.
+- UI polish: metrics, dates, IPs, sizes, and counts use monospace tabular numerals; table action gaps and button sizing are consistent; removed one-sided accent bars, uppercase micro-labels, and trailing navigation arrow glyphs; select chevrons use design-system tokens.
+
 ## 0.1.1
 
 This patch release fixes installer, security and reliability issues found after 0.1.0 and includes the `go.laravel.com` v0.7.0 update.
@@ -17,6 +27,7 @@ This patch release fixes installer, security and reliability issues found after 
 - Backups: S3 targets use automatic bucket lookup so modern AWS S3 and virtual-hosted-only endpoints work.
 - Two-factor authentication: page history is encrypted on two-factor pages, TOTP codes and recovery codes cannot be reused concurrently, and file manager requests read the current `XSRF-TOKEN` cookie.
 - Panel UI: update progress polls without reloading while the panel is still running, the audit filter form and toggle switches stay in sync after server responses, and the top navigation has a menu on narrow screens.
+- Upgrade note: users signed in on 0.1.0 are signed out once after updating to 0.1.1 because the `go.laravel.com` v0.7.0 session fingerprint changed; signing in again continues normally.
 
 Tested before release: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64; updates from 0.1.0 and earlier releases; and a fresh install with the dpkg lock held and `/tmp` mounted `noexec`.
 
