@@ -2,6 +2,13 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.3
+
+This candidate replaces 0.1.2-rc.2 and completes the upgrade path from 0.1.1.
+
+- Upgrade: `doctor --update-gate` now installs the missing default PHP extensions on installed PHP branches after the panel switches to the new release, so `bukapanel doctor` exits 0 after upgrading from 0.1.1.
+- Includes all 0.1.2-rc.2 features: panel domain and SSL management with Force DNS, mail and backup connection tests, WordPress and password UX, and the UI layout, spacing, and typography pass.
+
 ## 0.1.2-rc.2
 
 This candidate replaces 0.1.2-rc.1 and adds an upgrade backfill for the default PHP extension stack.
