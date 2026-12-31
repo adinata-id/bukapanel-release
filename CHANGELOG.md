@@ -2,6 +2,15 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.4
+
+This candidate replaces 0.1.2-rc.3 and fixes issues found during the fresh-install QA run.
+
+- Databases: show one-time database and database-user credentials after creating or importing from the global and site database pages; the panel now reads Inertia's separate `flash` prop.
+- Docker: display stack service port mappings from the service port fields (`public_port` → `private_port`) so running stacks show addresses instead of `undefined`.
+- Panel SSL: make Force DNS TXT verification return within the request timeout by preferring reachable IPv4 name servers and querying selected servers concurrently.
+- Keyboard focus: add a shared `outline-accent` focus-visible fallback for inline links and controls that do not define their own focus ring.
+
 ## 0.1.2-rc.3
 
 This candidate replaces 0.1.2-rc.2 and completes the upgrade path from 0.1.1.
