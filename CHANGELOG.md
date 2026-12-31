@@ -2,6 +2,13 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.6
+
+This candidate replaces 0.1.2-rc.5 and fixes public installer temporary directory cleanup found on the Ubuntu 26.04 fresh install.
+
+- Installer: the EXIT cleanup trap now sees the temporary directory, so `install.sh` removes its `/tmp/.bukapanel-install.*` download directory after a successful install instead of leaving it behind.
+- Adds an installer regression test for temp directory cleanup; includes all 0.1.2-rc.4 fixes and the rc.5 release-bar exemption.
+
 ## 0.1.2-rc.5
 
 This candidate replaces 0.1.2-rc.4 and includes no binary changes.

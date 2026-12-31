@@ -298,7 +298,7 @@ main() {
 		install_bootstrap_deps
 	fi
 
-	local tmp=""
+	tmp=""
 	if [ "${INSTALL_TEST_RESOLVE_ONLY:-}" = "1" ]; then
 		tmp="$(mktemp -d)"
 	else
