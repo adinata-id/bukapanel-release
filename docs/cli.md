@@ -108,6 +108,7 @@ Install a software item such as nginx, a database engine, Docker or a PHP branch
 
 - `sudo bukapanel updates:check` checks for a new panel release and starts an automatic update when enabled.
 - `sudo bukapanel system:updates` refreshes the OS update counts from apt.
+- `sudo bukapanel php:defaults` installs any missing default PHP extensions on the installed PHP branches.
 - `sudo bukapanel php:poll` refreshes PHP updates, advisories and repository state.
 - `sudo bukapanel cloudflare:refresh` refreshes the Cloudflare IP ranges.
 - `sudo bukapanel wordpress:refresh` refreshes the WordPress inventory of every PHP site.

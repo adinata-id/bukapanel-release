@@ -2,6 +2,17 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.2
+
+This candidate replaces 0.1.2-rc.1 and adds an upgrade backfill for the default PHP extension stack.
+
+- Upgrade: after updating, BukaPanel installs the missing default PHP extensions on installed PHP branches, so `bukapanel doctor` exits 0 after upgrading from 0.1.1.
+- Panel domain and SSL: set the panel domain directly from **Settings → SSL** with dynamic `TrustHosts` (no restart), while IP access stays active as a fallback. **Force DNS** uses two manual TXT records (`_bukapanel-verify.<domain>` and `_acme-challenge.<domain>`) with per-record verification before certificate issuance and works with Cloudflare Proxy ON.
+- Mail relay and backups: **Test SMTP** in the relay settings form checks connection, TLS, and authentication without saving or changing Postfix. **Test settings** on backup target forms and table rows verifies Local disk and S3-compatible storage without saving a target.
+- WordPress and auth UX: the **Add WordPress** CTA opens the New site form with the WordPress preset and **Install WordPress now** selected. The `PasswordInput` component adds show/hide controls to Login and every password field.
+- UI, layout, and fallback: collapsed sidebar symmetry (70px) with a top-bar expand control; consistent `p-5` card padding and 20px table edge alignment across all 54 pages; table row actions use `size="sm"`; `HelperUnavailable` explains when the helper service is unreachable.
+- UI polish: metrics, dates, IPs, sizes, and counts use monospace tabular numerals; table action gaps and button sizing are consistent; removed one-sided accent bars, uppercase micro-labels, and trailing navigation arrow glyphs; select chevrons use design-system tokens.
+
 ## 0.1.2-rc.1
 
 This candidate replaces 0.1.1 and adds panel domain and SSL management, connection tests for mail and backups, WordPress and password UX improvements, and a full UI spacing and typography pass.
