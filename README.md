@@ -1,6 +1,6 @@
 # BukaPanel
 
-BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. BukaPanel v0.1.1 is released. See the [Documentation](docs/index.md) for install and feature guides.
+BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. BukaPanel v0.1.2 is released. See the [Documentation](docs/index.md) for install and feature guides.
 
 ## Documentation
 

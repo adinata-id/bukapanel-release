@@ -1,6 +1,22 @@
 # Changelog
 
-BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+BukaPanel v0.1.2 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+
+## 0.1.2
+
+BukaPanel 0.1.2 is a stable release that replaces 0.1.1 and includes all 0.1.2-rc.1 through 0.1.2-rc.7 changes.
+
+- Upgrade: after updating, `doctor --update-gate` discovers missing default PHP extensions with a 15-second local check and queues one background `php.extension.install` task per PHP branch in `bukapanel-worker`, instead of running `apt-get` synchronously inside the 60-second update gate. This prevents multi-PHP and slow-mirror rollbacks when upgrading from 0.1.1. `bukapanel doctor` reports pending default installs while those tasks are queued or running, and still fails when a task fails or an uncovered extension is missing.
+- PHP software stack: default PHP extensions are installed with PHP branches, batch extension installs use one shared task subject, and the software catalog runs without extra daemon processes.
+- Panel domain and SSL: set the panel domain directly from **Settings → SSL** with dynamic `TrustHosts` (no restart), while IP access remains available as a fallback. **Force DNS** verifies two manual TXT records (`_bukapanel-verify.<domain>` and `_acme-challenge.<domain>`) per record before certificate issuance, prefers reachable IPv4 name servers and queries selected servers concurrently, and works with Cloudflare Proxy ON.
+- Mail relay and backups: **Test SMTP** checks connection, TLS and authentication without saving or changing Postfix. **Test settings** on backup target forms and rows verifies Local disk and S3-compatible storage without saving a target.
+- WordPress and auth UX: the **Add WordPress** CTA opens the New site form with the WordPress preset and **Install WordPress now** selected. The `PasswordInput` component adds show/hide controls to Login and every password field.
+- UI, layout and fallback: collapsed sidebar symmetry (70 px) with a top-bar expand control; consistent `p-5` card padding and 20 px table edge alignment across all 54 pages; table row actions use `size="sm"`; `HelperUnavailable` explains when the helper service is unreachable.
+- UI polish: metrics, dates, IPs, sizes and counts use monospace tabular numerals; table action gaps and button sizing are consistent; removed one-sided accent bars, uppercase micro-labels and trailing navigation arrows; select chevrons use design-system tokens; inline links and controls have a shared `outline-accent` focus-visible fallback.
+- Databases and Docker: show one-time database and database-user credentials after creating or importing from the global and site database pages (reading Inertia's separate `flash` prop); display Docker stack service port mappings from the service port fields (`public_port` → `private_port`) instead of `undefined`.
+- Installer: `install.sh` cleans up its `/tmp/.bukapanel-install.*` download directory on exit after a successful install, with a regression test.
+
+Tested before release: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64; fresh installs; updates from 0.1.1; and a live multi-PHP upgrade with background default PHP extension backfill.
 
 ## 0.1.2-rc.7
 
