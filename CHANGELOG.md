@@ -2,6 +2,13 @@
 
 BukaPanel v0.1.1 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
 
+## 0.1.2-rc.7
+
+This candidate replaces 0.1.2-rc.6 and moves the post-update default PHP extension backfill off the synchronous update-gate timeout path.
+
+- Upgrade: `doctor --update-gate` now discovers missing default PHP extensions with a 15-second local check and queues one background `php.extension.install` task per PHP branch in `bukapanel-worker` instead of running `apt-get` synchronously inside the 60-second update gate, preventing multi-PHP or slow-mirror rollbacks when upgrading from 0.1.1.
+- Diagnostics: `bukapanel doctor` reports `PHP extensions: ok (installing defaults in background ...)` while those queued/running tasks cover all missing extensions, and still fails if a task fails or an uncovered extension is missing.
+
 ## 0.1.2-rc.6
 
 This candidate replaces 0.1.2-rc.5 and fixes public installer temporary directory cleanup found on the Ubuntu 26.04 fresh install.
