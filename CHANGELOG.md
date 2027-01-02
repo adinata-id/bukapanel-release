@@ -1,6 +1,18 @@
 # Changelog
 
-BukaPanel v0.1.2 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+BukaPanel v0.1.3 is released. Release notes for each version are published on the [GitHub Releases page](https://github.com/adinata-id/bukapanel-release/releases).
+
+## 0.1.3
+
+BukaPanel 0.1.3 is a stable release that replaces 0.1.2 and includes all 0.1.3-rc.1 changes.
+
+- Multi-web server support: run Nginx alone (default) or add optional **OpenLiteSpeed** (`127.0.0.1:8188/8190` with Sury `php<branch>-litespeed` LSAPI, built-in LSCache and `.htaccess` support; WebAdmin disabled) and **Apache** (`127.0.0.1:8288/8290` with `mpm_event`, PHP-FPM and `AllowOverride All`; no `mod_php`) behind the Nginx edge on ports 80 and 443. The BukaPanel interface remains served over HTTPS on port 8443.
+- Installer and live upgrade: choose Nginx only or multi-web server during interactive setup or with `--web nginx|multi|nginx,openlitespeed|nginx,apache`. Existing Nginx-only servers can enable multi-web server from **Software → Enable multi-web server** (or `bukapanel software:install openlitespeed` / `apache`) with zero downtime and zero edits to existing Nginx site configs.
+- Per-site web server selection and directives: pick or switch between Nginx, OpenLiteSpeed and Apache per PHP or static site on create, import and **Domains & SSL** (reverse proxy sites stay on Nginx); manage per-engine custom directives on **Advanced** with dual validation and atomic rollback; trigger **Reload OpenLiteSpeed** after `.htaccess` edits.
+- Backups, diagnostics and rebuild: backups record the site's web server and custom directives and refuse cross-server restore cleanly when the required web server is not installed on the target server; `bukapanel doctor` checks web backends and site configs; `bukapanel rebuild` regenerates Nginx, OpenLiteSpeed and Apache configs together.
+- Hardening from live VPS QA (Ubuntu 24.04, Ubuntu 26.04 and Debian 12): updated OpenLiteSpeed APT signing key (`lst_repo.gpg`) with stale key/source refresh, explicit `lshttpd.service` systemd unit installation with `daemon-reload`, `CGIRLimit` and per-site access logs in OpenLiteSpeed config, private-tmp swap directory setup for `openlitespeed -t`, LSAPI worker refresh on PHP INI/extension updates, and post-start ownership restoration for zero-drift `bukapanel doctor`.
+
+Tested before release: Debian 12, Debian 13, Ubuntu 24.04 and Ubuntu 26.04 on amd64; fresh installs; updates from 0.1.2; and live multi-web server QA on Ubuntu 24.04 and Ubuntu 26.04.
 
 ## 0.1.3-rc.1
 
