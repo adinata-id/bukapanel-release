@@ -8,7 +8,7 @@ Install on a fresh server as root with sudo. Ports 80 and 443 must be free. The 
 
 A hostname or domain for the panel that resolves to the server is recommended. The panel listens on HTTPS port 8443 by default.
 
-Docker needs a server with more than 1 GB of memory. Use a 2 GB server for Docker and Compose stacks.
+Docker and multi-web server (OpenLiteSpeed or Apache alongside Nginx) work best on a server with more than 1 GB of memory. Use a 2 GB server for Docker stacks or multi-web server setups.
 
 For the install command and its complete options list, see [the install command and its options](../README.md#install).
 
@@ -16,7 +16,7 @@ For the install command and its complete options list, see [the install command 
 
 Run the install command from [the README](../README.md#install). The installer verifies the release signature and checksums, prints the license terms from the verified release, and asks you to accept them.
 
-On a terminal the install is interactive. It asks for the admin email address, offers the database engine when one was not chosen on the command line, and asks for confirmation before continuing past warnings or creating a swap file on a server with less than 1 GB of memory.
+On a terminal the install is interactive. It asks for the admin email address, offers the web server mode (Nginx only or multi-web server) and database engine when they were not chosen on the command line, and asks for confirmation before continuing past warnings or creating a swap file on a server with less than 1 GB of memory.
 
 At the end it prints the panel URL, the admin email address, a generated password shown once, and the installed web server, PHP and database versions.
 
@@ -26,7 +26,7 @@ An unattended install needs the admin email address and `--yes`. `--yes` accepts
 
 Without a terminal, an install that has not accepted the terms with `--yes` stops before setup runs with the message that the license terms must be accepted.
 
-Pass the email, hostname and other options from [the README list](../README.md#install). The README lists every install option, including the database engine, PHP branches and release channel. [The unattended example](../README.md#install) shows a complete command.
+Pass the email, hostname and other options from [the README list](../README.md#install). The README lists every install option, including web servers (`--web`), the database engine, PHP branches and release channel. See [Multi-web server](./multi-webserver.md) for details on Nginx, OpenLiteSpeed and Apache, and [the unattended example](../README.md#install) for a complete command.
 
 ## License terms
 

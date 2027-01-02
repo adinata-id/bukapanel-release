@@ -18,9 +18,9 @@ Retention keeps the newest 1 to 100 successful backups for the schedule; the def
 
 ## Restore
 
-On the same server, choose Restore on a backup in the site's Backups tab. Restore replaces the site's files, databases, cron jobs and custom nginx directives with the backup's contents.
+On the same server, choose Restore on a backup in the site's Backups tab. Restore replaces the site's files, databases, cron jobs, web server setting and custom directives with the backup's contents.
 
-To restore onto another server, configure the same backup target on that server. On the Backups page, choose Restore a backup as a new site, pick the target and archive, and enter a new domain. A new domain is required when restoring as a new site. The restore creates the site and its Linux user from the archive.
+To restore onto another server, configure the same backup target on that server. If the backed-up site uses OpenLiteSpeed or Apache, install that web server on the destination server first. On the Backups page, choose Restore a backup as a new site, pick the target and archive, and enter a new domain. A new domain is required when restoring as a new site. The restore creates the site and its Linux user from the archive.
 
 If the original site is on the same server, its database names are already taken. The panel then gives the copy's databases and database users new names. The database passwords stay the same.
 

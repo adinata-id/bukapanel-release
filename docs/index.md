@@ -2,6 +2,7 @@
 
 - [Installing BukaPanel](./install.md)
 - [Creating your first site](./first-site.md)
+- [Multi-web server](./multi-webserver.md)
 - [SSL and Cloudflare](./ssl-cloudflare.md)
 - [Databases](./databases.md)
 - [Backups](./backups.md)

@@ -100,7 +100,7 @@ Rebuild every site, or one site:
 
 `sudo bukapanel rebuild [--site <domain>]`
 
-Install a software item such as nginx, a database engine, Docker or a PHP branch:
+Install a software item such as nginx, optional web servers (`openlitespeed` or `apache`), a database engine, Docker or a PHP branch:
 
 `sudo bukapanel software:install <item> [--branch <branch>]`
 

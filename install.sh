@@ -35,6 +35,8 @@ Options:
   --channel <stable|alpha>  Release channel (default: stable)
   --version <version>       Install a specific version
   --php <versions|none>     PHP versions to install, comma-separated (default: recommended)
+  --web <servers>           Web servers to install: nginx (default), multi, or comma-separated
+                            names such as nginx,openlitespeed or nginx,apache
   --db <mariadb|mysql|postgresql|none>  Database engine to install (default: mariadb)
   --admin-user <name>       Admin account name (default: admin)
   --no-swap                 Do not create a swap file on servers with less than 1 GB of memory

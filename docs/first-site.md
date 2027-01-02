@@ -4,13 +4,13 @@
 
 Sign in as an admin and open Sites, then choose New site. nginx must be installed first; install it from Software if the wizard shows the warning.
 
-The site wizard creates a PHP site, a static site or a reverse proxy site. A PHP site runs through its own PHP-FPM pool as the site's Linux user.
+The site wizard creates a PHP site, a static site or a reverse proxy site. A PHP site runs as the site's Linux user through PHP-FPM on Nginx or Apache, or through LSAPI on OpenLiteSpeed.
 
 ## Enter the domain
 
-Enter the domain, such as `example.com`. The wizard preselects the PHP type and the recommended PHP branch, and adds the `www` name when the domain has one dot. Optional settings such as the owner, preset, PHP branch, certificate and database stay under Show options.
+Enter the domain, such as `example.com`. The wizard preselects the PHP type and the recommended PHP branch, and adds the `www` name when the domain has one dot. Optional settings such as the owner, web server, preset, PHP branch, certificate and database stay under Show options.
 
-Choose the preset that matches the site: generic for most PHP sites, wordpress for WordPress, or laravel for Laravel. A static site needs no PHP branch. A reverse proxy forwards requests to a host and port on this server.
+Choose the preset that matches the site: generic for most PHP sites, wordpress for WordPress, or laravel for Laravel. When optional web servers are installed, you can also pick Nginx, OpenLiteSpeed or Apache for PHP and static sites (see [Multi-web server](./multi-webserver.md)). A static site needs no PHP branch. A reverse proxy forwards requests to a host and port on this server and always stays on Nginx.
 
 Submit the form. The panel creates the site's Linux user and runs the creation as a task you can follow.
 

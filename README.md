@@ -4,7 +4,7 @@ BukaPanel is a lightweight VPS control panel for Debian and Ubuntu servers. Buka
 
 ## Documentation
 
-User documentation is in [docs/index.md](docs/index.md). It covers installing BukaPanel, creating the first site, SSL and Cloudflare, databases, backups, moving from FASTPANEL, users and packages, the file manager, Docker, WordPress, updating and troubleshooting.
+User documentation is in [docs/index.md](docs/index.md). It covers installing BukaPanel, creating the first site, multi-web server (Nginx, OpenLiteSpeed and Apache), SSL and Cloudflare, databases, backups, moving from FASTPANEL, users and packages, the file manager, Docker, WordPress, updating and troubleshooting.
 
 ## Install
 
@@ -27,6 +27,7 @@ Installer options:
 - `--channel <stable|alpha>`: release channel (default: `stable`)
 - `--version <version>`: install a specific version
 - `--php <versions|none>`: PHP branches to install, as a comma-separated list (defaults to the recommended branch; `none` skips PHP)
+- `--web <servers>`: web servers to install: `nginx` (default), `multi`, or comma-separated names such as `nginx,openlitespeed` or `nginx,apache`
 - `--db mariadb|mysql|postgresql|none`: database engine to install (default: `mariadb`; `none` skips it)
 - `--no-swap`: do not create a swap file on a server with less than 1 GB of memory
 - `--force`: continue when a web server, PHP, a database server or another control panel is already installed (ports 80 and 443 must still be free)

@@ -6,6 +6,8 @@ WordPress runs on a PHP site. Install WP-CLI from Software and add the PHP `mysq
 
 Create the site with the WordPress preset, or open a PHP site's WordPress tab. Enter the site title, WordPress admin user name and admin email address, then install. The document root must be empty. The generated WordPress admin password is shown once; copy it when the panel shows it.
 
+When OpenLiteSpeed is installed, you can choose OpenLiteSpeed for a WordPress site to run PHP over LSAPI with built-in LSCache and `.htaccess` support. See [Multi-web server](./multi-webserver.md).
+
 ## One-click login
 
 The WordPress tab can create a one-click login link for a WordPress install. The link carries a single-use token that expires after 60 seconds.
@@ -32,8 +34,8 @@ The WordPress tab has per-install toggles:
 
 ## Blocked files
 
-On a site with the WordPress preset, nginx refuses PHP files under `wp-content/uploads` and blocks `xmlrpc.php` unless Allow xmlrpc.php is turned on in the site's web settings. WordPress login attempts are rate limited.
+On a site with the WordPress preset, the generated configuration refuses PHP files under `wp-content/uploads` and blocks `xmlrpc.php` unless Allow xmlrpc.php is turned on in the site's web settings. WordPress login attempts are rate limited at the Nginx edge.
 
-The WordPress preset also denies dotfiles. These rules are written into the generated nginx configuration and reapplied by `sudo bukapanel rebuild`.
+The WordPress preset also denies dotfiles. These rules are written into the generated web server configuration and reapplied by `sudo bukapanel rebuild`.
 
 For a WordPress install in a subfolder, nginx sends requests that do not match a file to that subfolder's `index.php`, so pretty permalinks work. The panel adds and removes these rules when the WordPress inventory refresh finds or loses a subfolder install.
